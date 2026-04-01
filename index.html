@@ -9,6 +9,20 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --pink: #ff4fb3;
+      --pink-soft: #ff8bd2;
+      --blue: #3b82f6;
+      --blue-deep: #1d4ed8;
+      --gold: #ffcf70;
+      --gold-deep: #f59e0b;
+      --text: #fff7fb;
+      --muted: #f4d8ea;
+      --panel: rgba(33, 16, 64, 0.58);
+      --panel-strong: rgba(22, 13, 48, 0.78);
+      --border: rgba(255, 255, 255, 0.18);
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -17,11 +31,12 @@
       justify-content: center;
       padding: 32px 16px;
       font-family: Arial, sans-serif;
-      color: #e5eefc;
+      color: var(--text);
       background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.35), transparent 30%),
-        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.35), transparent 30%),
-        linear-gradient(135deg, #0f172a, #1e1b4b 45%, #172554);
+        radial-gradient(circle at left center, rgba(255, 79, 179, 0.45), transparent 28%),
+        radial-gradient(circle at right top, rgba(59, 130, 246, 0.42), transparent 32%),
+        radial-gradient(circle at right bottom, rgba(255, 207, 112, 0.22), transparent 24%),
+        linear-gradient(135deg, #3f0a3c 0%, #1d267d 44%, #11153d 100%);
       overflow: hidden;
     }
 
@@ -29,23 +44,24 @@
     body::after {
       content: "";
       position: fixed;
-      width: 280px;
-      height: 280px;
+      width: 340px;
+      height: 340px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      filter: blur(12px);
+      filter: blur(14px);
       animation: floatBlob 10s ease-in-out infinite;
       pointer-events: none;
     }
 
     body::before {
-      top: 30px;
-      left: 30px;
+      top: -40px;
+      left: -20px;
+      background: radial-gradient(circle, rgba(255, 79, 179, 0.4), rgba(255, 79, 179, 0.06) 70%, transparent 72%);
     }
 
     body::after {
-      right: 40px;
-      bottom: 20px;
+      right: -40px;
+      bottom: -30px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.36), rgba(255, 207, 112, 0.12) 65%, transparent 72%);
       animation-delay: 2s;
     }
 
@@ -53,22 +69,38 @@
       width: min(100%, 920px);
       padding: 40px;
       border-radius: 28px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(14px);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 80px rgba(45, 14, 60, 0.45);
+      backdrop-filter: blur(18px);
       animation: fadeUp 1s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: auto -120px -120px auto;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 207, 112, 0.26), transparent 68%);
+      pointer-events: none;
     }
 
     .badge {
       display: inline-block;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.16);
-      color: #bfdbfe;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffe5f5;
       font-size: 14px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     h1 {
@@ -76,6 +108,7 @@
       font-size: clamp(32px, 5vw, 54px);
       line-height: 1.1;
       color: #ffffff;
+      text-shadow: 0 8px 24px rgba(255, 79, 179, 0.24);
     }
 
     .subtitle {
@@ -83,7 +116,7 @@
       max-width: 640px;
       font-size: 18px;
       line-height: 1.6;
-      color: #cbd5e1;
+      color: var(--muted);
     }
 
     .services {
@@ -99,11 +132,29 @@
       position: relative;
       padding: 24px;
       border-radius: 22px;
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.28);
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)),
+        var(--panel-strong);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 36px rgba(21, 10, 39, 0.34);
       transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
       animation: fadeUp 0.8s ease both;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto 55%;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
+      opacity: 0.7;
+      transition: transform 0.4s ease;
     }
 
     .service-card:nth-child(2) {
@@ -116,30 +167,87 @@
 
     .service-card:hover {
       transform: translateY(-8px) scale(1.01);
-      border-color: rgba(96, 165, 250, 0.65);
-      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.2);
+      border-color: rgba(255, 207, 112, 0.6);
+      box-shadow: 0 20px 46px rgba(255, 79, 179, 0.2);
     }
 
-    .service-number {
+    .service-card:hover::before {
+      transform: scale(1.08);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
-      margin-bottom: 18px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      font-size: 28px;
+      background: linear-gradient(135deg, rgba(255, 79, 179, 0.95), rgba(59, 130, 246, 0.95));
       color: #ffffff;
+      box-shadow: 0 12px 28px rgba(255, 79, 179, 0.28);
+    }
+
+    .service-number {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff1b8;
       font-weight: bold;
-      font-size: 18px;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+      font-size: 14px;
+      letter-spacing: 0.08em;
     }
 
     .service-card h2 {
-      margin: 0;
+      margin: 0 0 12px;
       font-size: 22px;
       line-height: 1.4;
       color: #f8fafc;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card p {
+      margin: 0 0 22px;
+      color: #f5d7ea;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+      flex-grow: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--pink-soft));
+      color: #33122f;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 12px 24px rgba(255, 207, 112, 0.24);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 28px rgba(255, 79, 179, 0.26);
+      filter: brightness(1.04);
     }
 
     @keyframes fadeUp {
@@ -174,6 +282,10 @@
       .service-card h2 {
         font-size: 20px;
       }
+
+      .service-card {
+        min-height: auto;
+      }
     }
   </style>
 </head>
@@ -188,16 +300,31 @@
 
     <ul class="services">
       <li class="service-card">
-        <span class="service-number">01</span>
+        <div class="card-top">
+          <span class="service-icon" aria-hidden="true">AI</span>
+          <span class="service-number">01</span>
+        </div>
         <h2>5 нейросетей для начинающих</h2>
+        <p>Простой старт в мире искусственного интеллекта: понятные инструменты для первых шагов.</p>
+        <a class="card-link" href="#">Смотреть подборку</a>
       </li>
       <li class="service-card">
-        <span class="service-number">02</span>
+        <div class="card-top">
+          <span class="service-icon" aria-hidden="true">$</span>
+          <span class="service-number">02</span>
+        </div>
         <h2>3 курса для бухгалтеров</h2>
+        <p>Практичные обучающие материалы для повышения квалификации и уверенной работы с цифрами.</p>
+        <a class="card-link" href="#">Открыть курсы</a>
       </li>
       <li class="service-card">
-        <span class="service-number">03</span>
+        <div class="card-top">
+          <span class="service-icon" aria-hidden="true">MP</span>
+          <span class="service-number">03</span>
+        </div>
         <h2>В помощь селлерам маркетплейсов</h2>
+        <p>Полезные решения для продаж, аналитики и роста магазина на маркетплейсах.</p>
+        <a class="card-link" href="#">Перейти к сервисам</a>
       </li>
     </ul>
   </main>
